@@ -1,4 +1,4 @@
-use std::collections::{HashSet, VecDeque};
+use std::collections::HashSet;
 use std::env;
 use std::io::{self, BufRead};
 
@@ -93,22 +93,21 @@ fn part2(mut lines: impl Iterator<Item = String>) {
     let ops: Vec<_> =
         lines.next().unwrap().split_ascii_whitespace().map(|s| Op::parse(s).unwrap()).collect();
 
-    let mut nums = HashSet::new();
-    let mut q = VecDeque::from([0]);
+    let mut visit = [false; 10000];
+    let mut stack = vec![0];
 
-    while let Some(v) = q.pop_front() {
-        if !nums.insert(v) {
-            continue;
-        }
+    visit[0] = true;
+    while let Some(v) = stack.pop() {
         for op in &ops {
             let v = op.apply(v);
-            if v < 10000 {
-                q.push_back(v);
+            if v < 10000 && !visit[v as usize] {
+                visit[v as usize] = true;
+                stack.push(v);
             }
         }
     }
 
-    let total: u32 = nums.into_iter().sum();
+    let total: usize = visit.into_iter().enumerate().filter_map(|(v, b)| b.then_some(v)).sum();
     println!("{total}");
 }
 
