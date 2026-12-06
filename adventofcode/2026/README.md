@@ -53,14 +53,16 @@ cargo run --all-features --release --bin 3 -- 2
 ## Fetch input files automatically
 
 You can put your input files in `in/` directory. Alternatively, `Makefile` provides a rule to download
-them via `curl` command. To run it, save your cookie session in `AOC_SESSION` environment variable and
-run `make in/N-1` (for day N input).
+them via `curl` command. `make ans/*` runs the rule automatically. To run it manually, save your cookie
+session in `AOC_SESSION` environment variable and run `make in/N-M` (for part M of day N input).
 
 ```sh
 # Find your cookie session via Chrome DevTools
 export AOC_SESSION=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-# Download the input file for day 4
+# Download the input file for day 4 part 1
 make in/4-1
+# Download the input file for day 4 part 2 (if provided)
+make in/4-2
 ```
 
 [watchexec]: https://github.com/watchexec/watchexec
